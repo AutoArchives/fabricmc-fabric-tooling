@@ -1,0 +1,40 @@
+import org.gradle.util.GradleVersion
+
+plugins {
+	id 'java-gradle-plugin'
+	id 'groovy'
+	id 'fabric-java-25'
+	id 'fabric-maven-publishing'
+}
+
+group = 'me.modmuss50'
+version = '0.6.0'
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	testImplementation 'io.javalin:javalin:7.3.0'
+	testImplementation 'org.spockframework:spock-core:2.5-groovy-4.0'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+gradlePlugin {
+	plugins {
+		remotesign {
+			id = 'me.modmuss50.remotesign'
+			implementationClass = 'me.modmuss50.remotesign.RemoteSignPlugin'
+		}
+	}
+}
+
+test {
+	useJUnitPlatform()
+}
+
+publishing {
+	repositories {
+		mavenLocal()
+	}
+}

@@ -12,6 +12,7 @@ on:
           - fabric-log4j-util
           - fabric-loom-native
           - intermediary-forwarder
+          - remotesign
 
 permissions:
   contents: write

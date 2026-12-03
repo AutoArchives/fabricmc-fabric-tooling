@@ -22,16 +22,16 @@ publishing {
 	}
 }
 
-def url = "https://maven.fabricmc.net/${project.group.replace(".", "/")}/${base.archivesName.get()}/maven-metadata.xml"
-def thisVersion = project.version
-
 tasks.register('checkVersion') {
 	group = "publishing"
+	def url = "https://maven.fabricmc.net/${project.group.replace('.', '/')}/${base.archivesName.get()}/maven-metadata.xml"
+	def thisVersion = project.version.toString()
+
 	doFirst {
 		try {
 			def xml = URI.create(url).toURL().text
 			def metadata = new XmlSlurper().parseText(xml)
-			def versions = metadata.versioning.versions.version*.text();
+			def versions = metadata.versioning.versions.version*.text()
 			if (versions.contains(thisVersion)) {
 				throw new RuntimeException("${thisVersion} has already been released!")
 			}
